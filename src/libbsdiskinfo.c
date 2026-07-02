@@ -77,19 +77,36 @@ static void clean_scsi_str(char *str) {
 }
 
 /* 
- * Fixes word-byte-swapping in raw ATA identity blocks and trims padding spaces.
+ * Fixes word-byte-swapping in raw ATA identity blocks, trims trailing padding,
+ * and strips leading whitespaces safely.
  */
 static void ata_str_fix(char *str, size_t len) {
     if (!str || len < 2) return;
+    
+    /* Step 1: Fix word-byte-swapping */
     for (size_t i = 0; i < len - 1; i += 2) {
         char tmp = str[i];
         str[i] = str[i + 1];
         str[i + 1] = tmp;
     }
+    
+    /* Step 2: Trim trailing whitespaces and junk from the end */
     int i = (int)len - 1;
     while (i >= 0 && (isspace((unsigned char)str[i]) || str[i] == '\0' || str[i] == '\n' || str[i] == '\r')) {
         str[i] = '\0';
         i--;
+    }
+
+    /* Step 3: Strip leading whitespaces (Seagate specific padding) */
+    char *start = str;
+    while (*start && isspace((unsigned char)*start)) {
+        start++;
+    }
+
+    /* If leading spaces were found, shift the string to the left */
+    if (start != str) {
+        size_t shift_len = strlen(start);
+        memmove(str, start, shift_len + 1); /* +1 to copy the trailing '\0' */
     }
 }
 
