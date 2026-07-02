@@ -33,11 +33,19 @@ modules_all: $(LIB_NAME)
 		cd modules/lua && $(MAKE) LUA_VER=$(LUA_VER); \
 	fi
 .endif
+.ifndef WITHOUT_PERL
+	@if [ -d modules/perl ]; then \
+		cd modules/perl && if [ ! -f Makefile ]; then perl Makefile.PL; fi && $(MAKE); \
+	fi
+.endif
 
 clean:
 	rm -f $(LIB_NAME) $(CLI_NAME)
 	@if [ -d modules/lua ]; then \
 		cd modules/lua && $(MAKE) clean; \
+	fi
+	@if [ -d modules/perl ]; then \
+		cd modules/perl && if [ -f Makefile ]; then $(MAKE) realclean; fi && rm -f ppport.h Makefile.old; \
 	fi
 
 install: $(LIB_NAME)
@@ -52,6 +60,11 @@ install: $(LIB_NAME)
 .ifndef WITHOUT_LUA
 	@if [ -d modules/lua ]; then \
 		cd modules/lua && $(MAKE) install DESTDIR=$(DESTDIR) PREFIX=$(PREFIX) LUA_VER=$(LUA_VER); \
+	fi
+.endif
+.ifndef WITHOUT_PERL
+	@if [ -d modules/perl ]; then \
+		cd modules/perl && $(MAKE) install DESTDIR=$(DESTDIR); \
 	fi
 .endif
 

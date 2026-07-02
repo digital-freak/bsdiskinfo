@@ -38,6 +38,11 @@ bsdiskinfo/
 │   └── lua/
 │       ├── Makefile         # Dynamic Lua module build configurations
 │       └── lua_bsdiskinfo.c # High-performance C-to-Lua binding translator
+│   └── perl/
+│       ├── Makefile.PL       # Perl ExtUtils::MakeMaker build script
+│       ├── bsdiskinfo.xs     # Core C-to-Perl XS translator bridge
+│       └── lib/
+│           └── bsdiskinfo.pm # Public Perl module interface and POD docs
 ├── examples/
 │   └── tree_view.lua        # Complex hardware tree mapping layout example
 ├── LICENSE                  # BSD 2-Clause Simplified License
@@ -62,6 +67,16 @@ make WITHOUT_CLI=1 WITHOUT_LUA=1
 ### Build Targeting a Specific Lua Environment
 ```bash
 make LUA_VER=5.1
+```
+
+### Build without Perl XS module bindings
+```bash
+make WITHOUT_PERL=1
+```
+
+### Build targeting a specific custom Perl layout
+```bash
+cd modules/perl && perl Makefile.PL PREFIX=/my/path && make
 ```
 
 ### Standard System Deployment
@@ -106,6 +121,48 @@ for disk in disks_str:gmatch("%S+") do
 end
 ```
 *(See more extensive processing inside `examples/tree_view.lua`).*
+
+### Perl5 Scripting Layer Integration
+A production-ready Perl 5 execution layer maps out the storage ecosystem
+using high-performance native XS structures. For direct kernel MIB tree
+traversal without spawning shell processes, the `sysutils/p5-BSD-Sysctl`
+port is highly recommended as a companion dependency.
+
+The integration utilizes standard UTF-8 stream handling to seamlessly draw
+complex nested topology layouts:
+
+```perl
+#!/usr/bin/env perl
+
+use strict;
+use warnings;
+use utf8;
+use open qw/:std :encoding(utf8)/; # Ensures proper UTF-8 printing bounds
+
+use bsdiskinfo;
+use BSD::Sysctl; # Native FreeBSD kernel MIB traversal bindings
+
+# Query available physical drives straight from the kernel tree
+my \$disks_str = BSD::Sysctl::sysctl('kern.disks') // "";
+
+for my \(disk (sort (split /\s+/,\)disks_str)) {
+    # Protect routing logic by verifying character device existence
+    next unless bsdiskinfo::exists(\$disk);
+
+    my \(props = get_properties(\)disk);
+    if (\$props) {
+        print "Drive: /dev/\$disk [Model: props->model, Type: props->{type}]\n";
+
+        # Traverse active slices and mounted partitions
+        my \(mounts = get_mounts(\)disk) // [];
+        for my \(mnt (@\)mounts) {
+            print "  └─ Partition \$mnt->{device} mounted at mnt->path (mnt->{fstype})\n";
+        }
+    }
+}
+```
+*(See `examples/tree_view.pl` for an expanded implementation containing full
+raw S.M.A.R.T. matrix unpacking).*
 
 ## Device Access & Permissions
 
