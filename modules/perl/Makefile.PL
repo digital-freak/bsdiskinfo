@@ -12,7 +12,7 @@ WriteMakefile(
     VERSION_FROM      => 'lib/bsdiskinfo.pm', # finds $VERSION
     PREREQ_PM         => {}, # e.g., Module::Name => 1.1
     ABSTRACT_FROM     => 'lib/bsdiskinfo.pm', # retrieve abstract from module
-    AUTHOR            => 'Your Name <your.email@domain.com>',
+    AUTHOR            => 'Sergey Kiselev <root@dc365.ru>',
     LICENSE           => 'bsd',
     LIBS              => ['-L../.. -lbsdiskinfo -lcam'], # Link against our core engine
     DEFINE            => '', # e.g., '-DHAVE_SOMETHING'
@@ -20,5 +20,6 @@ WriteMakefile(
     OBJECT            => '$(O_FILES)', # link all the C files too
     # Ensure runtime loader (rtld) can find libbsdiskinfo.so during tests
     dynamic_lib       => { OTHERLDFLAGS => '-Wl,-rpath,/usr/local/lib:../..' },
+	LDDLFLAGS         => '-shared -L/usr/local/lib -L../.. -lbsdiskinfo -lcam -Wl,-rpath,/usr/local/lib:../..',
 );
 
