@@ -46,21 +46,21 @@
  * Base hardware identity properties (similar to smartctl -i output).
  */
 struct disk_properties {
-	char model[MAX_MODEL_LEN];       /* Device model string */
-	char serial[MAX_SERIAL_LEN];     /* Serial number string */
-	char fw_version[MAX_FW_LEN];     /* Firmware version string */
-	char wwn[MAX_WWN_LEN];           /* LU WWN Device Id (hex string format) */
-	char type_str[MAX_TYPE_LEN];     /* Determined drive type: "ssd", "hdd", "usb", "sdcard", "nvme" */
-	
-	uint64_t mediasize;              /* Total storage capacity in bytes */
+    char model[MAX_MODEL_LEN];       /* Device model string */
+    char serial[MAX_SERIAL_LEN];     /* Serial number string */
+    char fw_version[MAX_FW_LEN];     /* Firmware version string */
+    char wwn[MAX_WWN_LEN];           /* LU WWN Device Id (hex string format) */
+    char type_str[MAX_TYPE_LEN];     /* Determined drive type: "ssd", "hdd", "usb", "sdcard", "nvme" */
 
-	uint32_t logical_sector_size;   /* Logical sector size in bytes */
-	uint32_t physical_sector_size;  /* Physical sector size in bytes (Advanced Format) */
+    uint64_t mediasize;              /* Total storage capacity in bytes */
 
-	int rotation_rate;               /* Nominal rotation rate: 0 = SSD, >0 = RPM, -1 = N/A */
+    uint32_t logical_sector_size;   /* Logical sector size in bytes */
+    uint32_t physical_sector_size;  /* Physical sector size in bytes (Advanced Format) */
 
-	int smart_supported;             /* S.M.A.R.T. capability support: 1 = Yes, 0 = No, -1 = N/A */
-	int smart_enabled;               /* S.M.A.R.T. active enablement:  1 = Yes, 0 = No, -1 = N/A */
+    int rotation_rate;               /* Nominal rotation rate: 0 = SSD, >0 = RPM, -1 = N/A */
+
+    int smart_supported;             /* S.M.A.R.T. capability support: 1 = Yes, 0 = No, -1 = N/A */
+    int smart_enabled;               /* S.M.A.R.T. active enablement:  1 = Yes, 0 = No, -1 = N/A */
 };
 
 /*
@@ -68,19 +68,19 @@ struct disk_properties {
  * slice/partition.
  */
 struct disk_mount {
-	char device[MNAMELEN];    /* Partition node name (e.g., "ada0p2") */
-	char path[MNAMELEN];      /* Mounted target filesystem path (e.g., "/usr") */
-	char fstype[MFSNAMELEN];  /* Filesystem type name (e.g., "zfs", "ufs") */
+    char device[MNAMELEN];    /* Partition node name (e.g., "ada0p2") */
+    char path[MNAMELEN];      /* Mounted target filesystem path (e.g., "/usr") */
+    char fstype[MFSNAMELEN];  /* Filesystem type name (e.g., "zfs", "ufs") */
 };
 
 /*
  * Decoded record for a single raw S.M.A.R.T. attribute vendor entry.
  */
 struct smart_counter {
-	uint8_t id;         /* Attribute ID tag (e.g., 0x05) */
-	uint8_t value;      /* Current normalized value */
-	uint8_t worst;      /* Worst historical normalized value */
-	uint64_t raw_val;   /* Parsed 48-bit raw value (vendor specific data) */
+    uint8_t id;         /* Attribute ID tag (e.g., 0x05) */
+    uint8_t value;      /* Current normalized value */
+    uint8_t worst;      /* Worst historical normalized value */
+    uint64_t raw_val;   /* Parsed 48-bit raw value (vendor specific data) */
 };
 
 #ifdef __cplusplus
@@ -100,8 +100,8 @@ bool diskinfo_exists(const char *base_disk);
  * Returns 0 on success.
  */
 int diskinfo_get_properties(
-		const char *base_disk,
-		struct disk_properties *props
+        const char *base_disk,
+        struct disk_properties *props
 );
 
 /*
@@ -112,9 +112,9 @@ int diskinfo_get_properties(
  * failures.
  */
 int diskinfo_get_mounts(
-		const char *base_disk,
-		struct disk_mount *mounts_out,
-		int max_mounts
+        const char *base_disk,
+        struct disk_mount *mounts_out,
+        int max_mounts
 );
 
 /*
@@ -126,9 +126,9 @@ int diskinfo_get_mounts(
  * code on runtime failures.
  */
 int diskinfo_get_smart_counters(
-		const char *base_disk,
-		struct smart_counter *counters_out,
-		int max_counters
+        const char *base_disk,
+        struct smart_counter *counters_out,
+        int max_counters
 );
 
 #ifdef __cplusplus

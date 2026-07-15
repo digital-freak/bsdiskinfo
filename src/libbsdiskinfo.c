@@ -278,7 +278,7 @@ static void query_cam_properties(
         ccb->csio.cdb_io.cdb_bytes[4] = SHORT_INQUIRY_LENGTH;
 
         if (cam_send_ccb(cam_dev, ccb) == 0 && (ccb->ccb_h.status & CAM_STATUS_MASK) == CAM_REQ_CMP) {
-			if ((inq_data->device & SID_RMB) != 0) *is_removable = 1;
+            if ((inq_data->device & SID_RMB) != 0) *is_removable = 1;
             char vendor[9], product[17];
             snprintf(vendor, sizeof(vendor), "%.8s", inq_data->vendor);
             snprintf(product, sizeof(product), "%.16s", inq_data->product);
@@ -326,15 +326,15 @@ static void query_cam_properties(
 
                 /* Parse Rotation Rate and SSD state flags */
                 if (ident_buf->media_rotation_rate == 1) {
-					props->rotation_rate = 0;
-					*is_ssd = 1;
-				} else if (ident_buf->media_rotation_rate > 1 && ident_buf->media_rotation_rate < 0xFFFF) {
-					props->rotation_rate = ident_buf->media_rotation_rate;
-					*is_ssd = 0;
-				} else {
-					props->rotation_rate = -1;
-					*is_ssd = 0;
-				}
+                    props->rotation_rate = 0;
+                    *is_ssd = 1;
+                } else if (ident_buf->media_rotation_rate > 1 && ident_buf->media_rotation_rate < 0xFFFF) {
+                    props->rotation_rate = ident_buf->media_rotation_rate;
+                    *is_ssd = 0;
+                } else {
+                    props->rotation_rate = -1;
+                    *is_ssd = 0;
+                }
 
                 /* Parse Sector Sizes */
                 if ((ident_buf->pss & 0xC000) == 0x4000 && (ident_buf->pss & 0x1000)) {
@@ -392,15 +392,15 @@ static void query_cam_properties(
 
             /* Parse Rotation Rate and SSD state flags */
             if (ident_buf->media_rotation_rate == 1) {
-				props->rotation_rate = 0;
-				*is_ssd = 1;
-			} else if (ident_buf->media_rotation_rate > 1 && ident_buf->media_rotation_rate < 0xFFFF) {
-				props->rotation_rate = ident_buf->media_rotation_rate;
-				*is_ssd = 0;
-			} else {
-				props->rotation_rate = -1;
-				*is_ssd = 0;
-			}
+                props->rotation_rate = 0;
+                *is_ssd = 1;
+            } else if (ident_buf->media_rotation_rate > 1 && ident_buf->media_rotation_rate < 0xFFFF) {
+                props->rotation_rate = ident_buf->media_rotation_rate;
+                *is_ssd = 0;
+            } else {
+                props->rotation_rate = -1;
+                *is_ssd = 0;
+            }
 
             /* Parse Sector Sizes */
             if ((ident_buf->pss & 0xC000) == 0x4000 && (ident_buf->pss & 0x1000)) {
@@ -553,7 +553,7 @@ int diskinfo_get_smart_counters(const char *base_disk, struct smart_counter *cou
     }
 
     /* --- PROTOCOL BRANCH 1: USB / SCSI Direct Access Devices (da) --- */
-	if (strncmp(base_disk, "da", 2) == 0) {
+    if (strncmp(base_disk, "da", 2) == 0) {
         memset(&ccb->csio, 0, sizeof(struct ccb_scsiio));
 
         cam_fill_csio(&ccb->csio, 2, NULL, CAM_DIR_IN, CAM_TAG_ACTION_NONE,
@@ -561,7 +561,7 @@ int diskinfo_get_smart_counters(const char *base_disk, struct smart_counter *cou
 
         uint8_t *cdb = ccb->csio.cdb_io.cdb_bytes;
 
-		/* Strict T10 SAT-compliant 16-byte ATA PASS-THROUGH mapping */
+        /* Strict T10 SAT-compliant 16-byte ATA PASS-THROUGH mapping */
         cdb[0]  = 0x85;       /* Opcode: ATA PASS-THROUGH (16) */
         cdb[1]  = (4 << 1);   /* Protocol: PIO Data-In */
         cdb[2]  = 0x2E;       /* T_DIR=1 (In), BYTE_BLOCK=0 (Bytes), T_LENGTH=2 (Sector Count) */
@@ -579,7 +579,7 @@ int diskinfo_get_smart_counters(const char *base_disk, struct smart_counter *cou
         cdb[14] = 0xB0;       /* ATA Command Opcode: SMART Command */
         cdb[15] = 0x00;       /* Control */
 
-		if (cam_send_ccb(cam_dev, ccb) == 0) {
+        if (cam_send_ccb(cam_dev, ccb) == 0) {
             uint32_t cam_status = ccb->ccb_h.status & CAM_STATUS_MASK;
             /*
              * Accept standard completion (CAM_REQ_CMP) or T10 SAT-compliant

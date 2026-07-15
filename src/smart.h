@@ -75,63 +75,63 @@ static inline void decode_seagate_attr194(uint64_t raw_val, int *cur, int *min) 
  * Declared as static inline to safely include across multiple compilation units.
  */
 static inline const char *get_attr_name(uint8_t id) {
-	switch (id) {
-		case 1:   return "Raw_Read_Error_Rate";
-		case 2:   return "Throughput_Performance";
-		case 3:   return "Spin_Up_Time";
-		case 4:   return "Start_Stop_Count";
-		case 5:   return "Reallocated_Sector_Ct";
-		case 7:   return "Seek_Error_Rate";
-		case 8:   return "Seek_Time_Performance";
-		case 9:   return "Power_On_Hours";
-		case 10:  return "Spin_Retry_Count";
-		case 12:  return "Power_Cycle_Count";
-		case 16:  return "Helium_Level_WD";
-		case 22:  return "Current_Helium_Level";    /* HGST / Hitachi Helium Drives */
-		case 168: return "SATA_Phy_Error_Count";
-		case 169: return "Remaining_Lifetime_SSD";  /* Kingston / Phison Controllers */
-		case 170: return "Bad_Block_Count_SSD";
-		case 171: return "Program_Fail_Count_SSD";
-		case 172: return "Erase_Fail_Count_SSD";
-		case 173: return "Wear_Leveling_Count";     /* Universal SSD Wear Counter */
-		case 174: return "Unexpected_Power_Loss";
-		case 175: return "Power_Loss_Protect_Fail"; /* Intel SSD Capacitor Monitor */
-		case 176: return "Erase_Pool_Block_Count";
-		case 177: return "Wear_Range_Delta";
-		case 179: return "Used_Rsvd_Blk_Cnt_Tot";
-		case 180: return "Unused_Reserved_Blk_Cnt";
-		case 181: return "Program_Fail_Count_SSD";
-		case 182: return "Erase_Fail_Count_SSD";
-		case 183: return "SATA_Downshift_Error_Ct";
-		case 184: return "End-to-End_Error";
-		case 187: return "Reported_Uncorrect";
-		case 188: return "Command_Timeout";
-		case 189: return "High_Fly_Writes";
-		case 190: return "Airflow_Temperature_Cel";
-		case 192: return "Power-Off_Retract_Count";
-		case 193: return "Load_Cycle_Count";
-		case 194: return "Temperature_Celsius";
-		case 195: return "Hardware_ECC_Recovered";
-		case 196: return "Reallocation_Event_Ct";
-		case 197: return "Current_Pending_Sector";  /* Crucial HDD Health Marker */
-		case 198: return "Offline_Uncorrectable";
-		case 199: return "UDMA_CRC_Error_Count";    /* Interface/Cable Error Counter */
-		case 200: return "Write_Error_Rate";        /* WD / Multi-vendor HDD Health */
-		case 201: return "Soft_Read_Error_Rate";
-		case 202: return "Percentage_Used_Life";    /* SSD Remaining Life % */
-		case 218: return "SATA_CRC_Error_Count";
-		case 231: return "SSD_Life_Left";
-		case 232: return "Available_Reserv_Space";   /* SSD Available Reserved Flash % */
-		case 233: return "Media_Wearout_Indicator";
-		case 234: return "NAND_Writes_GiB";         /* Silicon Motion / SandForce SSD */
-		case 235: return "POR_Recovery_Count";       /* Samsung SSD Panic Recovery Count */
-		case 240: return "Head_Flying_Hours";
-		case 241: return "Total_LBAs_Written";       /* NAND TBW Metric */
-		case 242: return "Total_LBAs_Read";          /* Host Reads Metric */
-		case 243: return "Total_LBAs_Written_Exp";   /* Expanded Write Counter */
-		case 244: return "Thermal_Throttle_Count";   /* SSD Overheating Throttling Events */
-		default:  return "Vendor_Specific";
-	}
+    switch (id) {
+        case 1:   return "Raw_Read_Error_Rate";
+        case 2:   return "Throughput_Performance";
+        case 3:   return "Spin_Up_Time";
+        case 4:   return "Start_Stop_Count";
+        case 5:   return "Reallocated_Sector_Ct";
+        case 7:   return "Seek_Error_Rate";
+        case 8:   return "Seek_Time_Performance";
+        case 9:   return "Power_On_Hours";
+        case 10:  return "Spin_Retry_Count";
+        case 12:  return "Power_Cycle_Count";
+        case 16:  return "Helium_Level_WD";
+        case 22:  return "Current_Helium_Level";    /* HGST / Hitachi Helium Drives */
+        case 168: return "SATA_Phy_Error_Count";
+        case 169: return "Remaining_Lifetime_SSD";  /* Kingston / Phison Controllers */
+        case 170: return "Bad_Block_Count_SSD";
+        case 171: return "Program_Fail_Count_SSD";
+        case 172: return "Erase_Fail_Count_SSD";
+        case 173: return "Wear_Leveling_Count";     /* Universal SSD Wear Counter */
+        case 174: return "Unexpected_Power_Loss";
+        case 175: return "Power_Loss_Protect_Fail"; /* Intel SSD Capacitor Monitor */
+        case 176: return "Erase_Pool_Block_Count";
+        case 177: return "Wear_Range_Delta";
+        case 179: return "Used_Rsvd_Blk_Cnt_Tot";
+        case 180: return "Unused_Reserved_Blk_Cnt";
+        case 181: return "Program_Fail_Count_SSD";
+        case 182: return "Erase_Fail_Count_SSD";
+        case 183: return "SATA_Downshift_Error_Ct";
+        case 184: return "End-to-End_Error";
+        case 187: return "Reported_Uncorrect";
+        case 188: return "Command_Timeout";
+        case 189: return "High_Fly_Writes";
+        case 190: return "Airflow_Temperature_Cel";
+        case 192: return "Power-Off_Retract_Count";
+        case 193: return "Load_Cycle_Count";
+        case 194: return "Temperature_Celsius";
+        case 195: return "Hardware_ECC_Recovered";
+        case 196: return "Reallocation_Event_Ct";
+        case 197: return "Current_Pending_Sector";  /* Crucial HDD Health Marker */
+        case 198: return "Offline_Uncorrectable";
+        case 199: return "UDMA_CRC_Error_Count";    /* Interface/Cable Error Counter */
+        case 200: return "Write_Error_Rate";        /* WD / Multi-vendor HDD Health */
+        case 201: return "Soft_Read_Error_Rate";
+        case 202: return "Percentage_Used_Life";    /* SSD Remaining Life % */
+        case 218: return "SATA_CRC_Error_Count";
+        case 231: return "SSD_Life_Left";
+        case 232: return "Available_Reserv_Space";   /* SSD Available Reserved Flash % */
+        case 233: return "Media_Wearout_Indicator";
+        case 234: return "NAND_Writes_GiB";         /* Silicon Motion / SandForce SSD */
+        case 235: return "POR_Recovery_Count";       /* Samsung SSD Panic Recovery Count */
+        case 240: return "Head_Flying_Hours";
+        case 241: return "Total_LBAs_Written";       /* NAND TBW Metric */
+        case 242: return "Total_LBAs_Read";          /* Host Reads Metric */
+        case 243: return "Total_LBAs_Written_Exp";   /* Expanded Write Counter */
+        case 244: return "Thermal_Throttle_Count";   /* SSD Overheating Throttling Events */
+        default:  return "Vendor_Specific";
+    }
 }
 
 #endif /* _DISKINFO_SMART_H_ */
