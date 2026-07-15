@@ -91,7 +91,7 @@ for _, disk in ipairs(disks) do
                 local temp = "N/A"
                 for _, attr in ipairs(smart) do
                     if attr.id == 194 or attr.id == 190 then
-                        temp = string.format("%d°C", math.tointeger(attr.raw_val & 0xFF) or attr.raw_val)
+                        temp = string.format("%d°C", math.floor(attr.raw_val % 256) or attr.raw_val)
                         break
                     end
                 end

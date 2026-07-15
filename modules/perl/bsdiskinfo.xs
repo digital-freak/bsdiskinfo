@@ -51,8 +51,8 @@ get_properties(base_disk)
         }
 
         if (props.smart_supported >= 0) {
-            hv_store(hv, "smart_supported", 15, newSVbool(props.smart_supported == 1), 0);
-            hv_store(hv, "smart_enabled", 13,   newSVbool(props.smart_enabled == 1), 0);
+            hv_store(hv, "smart_supported", 15, boolSV(props.smart_supported == 1), 0);
+            hv_store(hv, "smart_enabled", 13,   boolSV(props.smart_enabled == 1), 0);
         }
 
         /* Return as a reference to the hash */
