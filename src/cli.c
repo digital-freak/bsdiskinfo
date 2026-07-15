@@ -166,6 +166,12 @@ static void print_smart(const char *disk_name) {
                 int min_lifetime = (int)((counters[i].raw_val >> 32) & 0xFF); /* Fixed strict & 0xFF byte-4 alignment masking */
                 int max_lifetime = (int)((counters[i].raw_val >> 40) & 0xFF); /* Fixed strict & 0xFF byte-5 alignment masking */
 
+                /* Fix for Toshiba/Samsung layouts where byte 4 is Max and byte 5 is empty */
+                if (min_lifetime > 0 && max_lifetime == 0) {
+                    max_lifetime = min_lifetime;
+                    min_lifetime = 0;
+                }
+
                 if (min_lifetime > 0 && min_lifetime < 100) {
                     if (max_lifetime > 0 && max_lifetime < 100 && max_lifetime > min_lifetime) {
                         printf("%-12llu (Min/Max %d/%d)\n", (unsigned long long)counters[i].raw_val, min_lifetime, max_lifetime);
