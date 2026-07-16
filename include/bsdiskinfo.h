@@ -33,11 +33,15 @@
 #include <sys/ucred.h>
 #include <sys/mount.h>
 
-#define MAX_MODEL_LEN  256
-#define MAX_SERIAL_LEN 64
-#define MAX_TYPE_LEN   16
-#define MAX_FW_LEN     16
-#define MAX_WWN_LEN    32
+#define MAX_MODEL_LEN  256 /* Buffer size for device model string */
+#define MAX_SERIAL_LEN 64  /* Buffer size for drive serial number string */
+#define MAX_TYPE_LEN   16  /* Buffer size for determined drive architecture type string */
+#define MAX_FW_LEN     16  /* Buffer size for device firmware version revision string */
+#define MAX_WWN_LEN    32  /* Buffer size for LU WWN Device Id hex string format */
+#define MAX_FF_LEN     32  /* Buffer size for physical form factor string */
+#define MAX_ATA_LEN    64  /* Buffer size for major/minor ATA standard specification */
+#define MAX_SATA_LEN   64  /* Buffer size for SATA signaling capabilities and link speed */
+#define MAX_SEC_LEN    32  /* Buffer size for internal ATA Security feature state */
 
 #define MAX_MOUNTS     128
 #define MAX_DISKS      64
@@ -61,6 +65,12 @@ struct disk_properties {
 
     int smart_supported;             /* S.M.A.R.T. capability support: 1 = Yes, 0 = No, -1 = N/A */
     int smart_enabled;               /* S.M.A.R.T. active enablement:  1 = Yes, 0 = No, -1 = N/A */
+
+    /* Advanced ATA hardware descriptors */
+    char form_factor[MAX_FF_LEN];    /* Nominal physical drive form factor dimensions */
+    char ata_version[MAX_ATA_LEN];    /* Major/Minor ATA/ATAPI specification standard tracking */
+    char sata_version[MAX_SATA_LEN];  /* Active SATA signaling speed capabilities and status */
+    char security_status[MAX_SEC_LEN];/* Internal firmware ATA Security Feature Set execution state */
 };
 
 /*

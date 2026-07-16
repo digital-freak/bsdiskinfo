@@ -83,15 +83,34 @@ int main(int argc, char *argv[]) {
 
 static void print_identity(const char *disk_name, struct disk_properties *props) {
     printf("=== START OF INFORMATION SECTION (%s) ===\n", disk_name);
-    printf("Device Model:     %s\n", strlen(props->model) > 0 ? props->model : "N/A");
-    printf("Serial Number:    %s\n", strlen(props->serial) > 0 ? props->serial : "N/A");
-    printf("Firmware Version: %s\n", strlen(props->fw_version) > 0 ? props->fw_version : "N/A");
-    printf("LU WWN Device Id: %s\n", strlen(props->wwn) > 0 ? props->wwn : "N/A");
-    printf("Determined Type:  %s\n", strlen(props->type_str) > 0 ? props->type_str : "unknown");
-    printf("User Capacity:    %llu bytes\n", (unsigned long long)props->mediasize);
-    printf("Sector Sizes:     %u bytes logical, %u bytes physical\n", 
-           props->logical_sector_size, props->physical_sector_size);
+    printf("Device Model:     %s\n", props->model);
+    printf("Serial Number:    %s\n", props->serial);
+    printf("Firmware Version: %s\n", props->fw_version);
+    printf("LU WWN Device Id: %s\n", props->wwn);
     
+    /* Display advanced ATA hardware descriptors unpacked by the core library */
+    printf("Form Factor:      %s\n", props->form_factor);     /* Nominal physical unit size dimensions */
+    printf("ATA Version:      %s\n", props->ata_version);     /* Major compliance standard tracking */
+    printf("SATA Version:     %s\n", props->sata_version);    /* Signalling standard interface capabilities */
+    printf("ATA Security:     %s\n", props->security_status); /* Operational hardware security locks state */
+    
+    printf("Determined Type:  %s\n", props->type_str);
+
+    /* Render storage payload storage capacity with explicit units computing */
+    double gib = (double)props->mediasize / (1024.0 * 1024.0 * 1024.0);
+    if (gib >= 1024.0) {
+        printf("User Capacity:    %llu bytes (%.2f TiB)\n", 
+               (unsigned long long)props->mediasize, gib / 1024.0);
+    } else {
+        printf("User Capacity:    %llu bytes (%.2f GiB)\n", 
+               (unsigned long long)props->mediasize, gib);
+    }
+
+    /* Print drive layout formatting boundaries details */
+    printf("Sector Sizes:     %u bytes logical, %u bytes physical\n",
+           props->logical_sector_size, props->physical_sector_size);
+
+    /* Parse nominal motor spin rotation specs layout */
     if (props->rotation_rate == 0) {
         printf("Rotation Rate:    0 rpm (SSD)\n");
     } else if (props->rotation_rate > 0) {
@@ -100,9 +119,15 @@ static void print_identity(const char *disk_name, struct disk_properties *props)
         printf("Rotation Rate:    N/A\n");
     }
 
-    printf("SMART Support:    %s\n", props->smart_supported == 1 ? "Available" : "Unavailable");
-    printf("SMART Status:     %s\n", props->smart_supported != 1 ? "N/A" : 
-                                   (props->smart_enabled == 1 ? "Enabled" : "Disabled"));
+    /* Process core hardware diagnostic state indicators */
+    if (props->smart_supported == 1) {
+        printf("SMART Support:    Available\n");
+        printf("SMART Status:     %s\n", props->smart_enabled == 1 ? "Enabled" : "Disabled");
+    } else if (props->smart_supported == 0) {
+        printf("SMART Support:    Not available\n");
+    } else {
+        printf("SMART Support:    N/A\n");
+    }
     printf("=====================================================\n\n");
 }
 
