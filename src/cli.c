@@ -87,22 +87,22 @@ static void print_identity(const char *disk_name, struct disk_properties *props)
     printf("Serial Number:    %s\n", props->serial);
     printf("Firmware Version: %s\n", props->fw_version);
     printf("LU WWN Device Id: %s\n", props->wwn);
-    
+
     /* Display advanced ATA hardware descriptors unpacked by the core library */
     printf("Form Factor:      %s\n", props->form_factor);     /* Nominal physical unit size dimensions */
     printf("ATA Version:      %s\n", props->ata_version);     /* Major compliance standard tracking */
     printf("SATA Version:     %s\n", props->sata_version);    /* Signalling standard interface capabilities */
     printf("ATA Security:     %s\n", props->security_status); /* Operational hardware security locks state */
-    
+
     printf("Determined Type:  %s\n", props->type_str);
 
     /* Render storage payload storage capacity with explicit units computing */
     double gib = (double)props->mediasize / (1024.0 * 1024.0 * 1024.0);
     if (gib >= 1024.0) {
-        printf("User Capacity:    %llu bytes (%.2f TiB)\n", 
+        printf("User Capacity:    %llu bytes (%.2f TiB)\n",
                (unsigned long long)props->mediasize, gib / 1024.0);
     } else {
-        printf("User Capacity:    %llu bytes (%.2f GiB)\n", 
+        printf("User Capacity:    %llu bytes (%.2f GiB)\n",
                (unsigned long long)props->mediasize, gib);
     }
 

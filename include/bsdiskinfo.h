@@ -43,8 +43,8 @@
 #define MAX_SATA_LEN   64  /* Buffer size for SATA signaling capabilities and link speed */
 #define MAX_SEC_LEN    32  /* Buffer size for internal ATA Security feature state */
 
-#define MAX_MOUNTS     128
-#define MAX_DISKS      64
+#define MAX_MOUNTS     128 /* Maximum tracked active filesystem mount topologies */
+#define MAX_DISKS      64  /* Maximum concurrent physical storage units allowed */
 
 /*
  * Base hardware identity properties (similar to smartctl -i output).
